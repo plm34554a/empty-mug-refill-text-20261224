@@ -22,6 +22,11 @@ TEXT = (
 def main() -> None:
     assert 1 <= len(TEXT) <= 159, f"text is {len(TEXT)} characters"
     assert TEXT.strip(), "text must not be only whitespace"
+    # A text message is a single line: reject newlines and other
+    # control characters so the entry stays one clean message.
+    assert not any(ord(ch) < 32 or ord(ch) == 127 for ch in TEXT), (
+        "text must not contain control characters or newlines"
+    )
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as fh:
         fh.write(TEXT)
